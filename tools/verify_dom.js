@@ -703,6 +703,17 @@ console.log("8c. video course");
     assert(A.visible(A.$("#crsLessonView")), "back from the player returns to the lesson");
     w.VIDEO_UI.openVideo(first.id); A.click(A.$("#brandHome"));
     assert(!A.visible(A.$("#screen-video")) && A.visible(A.$("#screen-start")), "brand click from the player goes home");
+    // entries in videos.js without a youtube id (not published yet) must stay invisible
+    const unpub = VC.courses.flatMap(c => (c.videos || []).filter(v => !v.youtube).map(v => Object.assign({ cid: c.id }, v)));
+    if (unpub.length) {
+      const U = unpub[0];
+      assert(!all.some(v => v.id === U.id) && !A.$(`.vid-row[data-vid="${U.id}"]`), `unpublished ${U.id} (${unpub.length} in videos.js) is not in the list`);
+      assert(A.$$("#vidCourses .vid-row").length === all.length, "list shows only published videos");
+      const E = boot({ search: `?video=${U.id}` });
+      assert(!E.visible(E.$("#vidPlayView")), `?video=${U.id} (unpublished) does not open the player`);
+      assert(E.errors.length === 0, "unpublished deep link: no errors");
+      assert(!w.VIDEO_UI.lessonButtons(U.level, U.cid).includes(`data-vid="${U.id}"`), `lesson ${U.level} has no button for unpublished ${U.id}`);
+    }
     const D = boot({ search: `?video=${all[all.length - 1].id}` });
     assert(D.visible(D.$("#vidPlayView")) && D.$("#vidHead").textContent.includes(all[all.length - 1].id), "?video=<ID> deep link opens the player");
     assert(D.errors.length === 0, "video deep link: no errors" + (D.errors.length ? ": " + D.errors.join(" | ") : ""));
