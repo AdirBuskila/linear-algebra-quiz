@@ -1,0 +1,19 @@
+/* vectors_complex video widgets (w_vectors_complex.py). Every class starts with vc- : this file is merged into all videos. */
+.vc-col{display:flex;flex-direction:column;align-items:center;gap:26px;width:100%}
+.vc-row{display:flex;align-items:center;justify-content:center;gap:36px;direction:ltr}
+.vc-lines{display:flex;flex-direction:column;align-items:flex-start;direction:ltr}
+.vc-ln{white-space:nowrap}
+.vc-plane .vc-gl{stroke:rgba(255,255,255,.07);stroke-width:1}
+.vc-plane .vc-ax{stroke:var(--muted);stroke-width:2}
+.vc-tk{font-family:"Segoe UI",sans-serif;font-size:18px;fill:var(--muted);text-anchor:middle}
+.vc-axl{font-family:"Segoe UI",sans-serif;font-size:24px;fill:var(--muted)}
+.vc-lab{font-family:"Cambria Math",serif;font-size:28px;stroke:none}
+.vc-ar{stroke-width:6}
+.vc-ring{fill:none;stroke-width:4}
+.vc-seg{stroke-width:4;stroke-dasharray:12 8}
+.vc-poly{fill:rgba(56,189,248,.10);stroke-width:4}
+.vc-f-a{fill:var(--brand)}.vc-s-a{stroke:var(--brand)}
+.vc-f-b{fill:var(--warn)}.vc-s-b{stroke:var(--warn)}
+.vc-f-c{fill:var(--brand2)}.vc-s-c{stroke:var(--brand2)}
+.vc-f-d{fill:var(--bad)}.vc-s-d{stroke:var(--bad)}
+.vc-f-m{fill:var(--muted)}.vc-s-m{stroke:var(--muted)}
