@@ -1,0 +1,613 @@
+{
+ "courseId": "matrix_inverse",
+ "levels": [
+  {
+   "id": "C01",
+   "order": 1,
+   "boss": false,
+   "questions": [
+    {
+     "id": "C01-Q1",
+     "question": "$A$ מסדר $2\\times3$ ו-$B$ מסדר $3\\times4$. מהו הסדר של $AB$ ?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$2\\times4$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$3\\times3$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$4\\times2$"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "המכפלה לא מוגדרת"
+      }
+     ]
+    },
+    {
+     "id": "C01-Q2",
+     "step": {
+      "type": "numeric",
+      "prompt": "$A=\\begin{pmatrix}1&2\\\\3&-1\\end{pmatrix}$ ו-$B=\\begin{pmatrix}2&0\\\\1&5\\end{pmatrix}$. מהו האיבר בשורה $2$ ובעמודה $1$ של $AB$ ?"
+     }
+    },
+    {
+     "id": "C01-Q3",
+     "question": "נתון $A=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$. מהי $A^2$ ?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$\\begin{pmatrix}0&0\\\\0&0\\end{pmatrix}$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "$\\begin{pmatrix}0&0\\\\0&1\\end{pmatrix}$"
+      }
+     ]
+    },
+    {
+     "id": "C01-Q4",
+     "question": "עבור מטריצות ריבועיות כלשהן $A$ ו-$B$ מאותו סדר, $(A+B)^2$ שווה תמיד ל:",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$A^2+AB+BA+B^2$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$A^2+2AB+B^2$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$A^2+B^2$"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "$A^2+2BA+B^2$"
+      }
+     ]
+    },
+    {
+     "id": "bank:19A-A-Q5c",
+     "bankId": "19A-A-Q5c"
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "order": 2,
+   "boss": false,
+   "questions": [
+    {
+     "id": "C02-Q1",
+     "step": {
+      "type": "numeric",
+      "prompt": "$A=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$ ו-$B=\\begin{pmatrix}2&0\\\\1&1\\end{pmatrix}$. חשבו את $\\mathrm{tr}(AB)$."
+     }
+    },
+    {
+     "id": "C02-Q2",
+     "question": "עבור $A$ ו-$B$ שהמכפלה $AB$ שלהן מוגדרת, $(AB)^T$ שווה ל:",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$B^TA^T$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$A^TB^T$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$BA$"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "$AB$"
+      }
+     ]
+    },
+    {
+     "id": "C02-Q3",
+     "question": "איזו מהמטריצות הבאות אנטי-סימטרית?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$\\begin{pmatrix}0&2\\\\-2&0\\end{pmatrix}$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$\\begin{pmatrix}1&2\\\\-2&1\\end{pmatrix}$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$\\begin{pmatrix}0&2\\\\2&0\\end{pmatrix}$"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "$\\begin{pmatrix}0&-2\\\\-2&0\\end{pmatrix}$"
+      }
+     ]
+    },
+    {
+     "id": "bank:24A-A-Q1c",
+     "bankId": "24A-A-Q1c"
+    },
+    {
+     "id": "bank:22A-B-Q3c",
+     "bankId": "22A-B-Q3c"
+    }
+   ]
+  },
+  {
+   "id": "C03",
+   "order": 3,
+   "boss": false,
+   "questions": [
+    {
+     "id": "C03-Q1",
+     "question": "מהי ההפכית של $\\begin{pmatrix}2&1\\\\5&3\\end{pmatrix}$ ?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$\\begin{pmatrix}3&-1\\\\-5&2\\end{pmatrix}$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$\\begin{pmatrix}2&-1\\\\-5&3\\end{pmatrix}$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$\\begin{pmatrix}-3&1\\\\5&-2\\end{pmatrix}$"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "$\\begin{pmatrix}\\frac12&1\\\\\\frac15&\\frac13\\end{pmatrix}$"
+      }
+     ]
+    },
+    {
+     "id": "C03-Q2",
+     "question": "$A$ ו-$B$ הפיכות מאותו סדר. מהי $(AB)^{-1}$ ?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$B^{-1}A^{-1}$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$A^{-1}B^{-1}$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$BA$"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "$A^{-1}+B^{-1}$"
+      }
+     ]
+    },
+    {
+     "id": "C03-Q3",
+     "question": "$A$ ו-$B$ הפיכות ו-$AXB=C$. מהי $X$ ?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$A^{-1}CB^{-1}$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$CA^{-1}B^{-1}$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$A^{-1}B^{-1}C$"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "$B^{-1}CA^{-1}$"
+      }
+     ]
+    },
+    {
+     "id": "bank:23B-B-Q1b",
+     "bankId": "23B-B-Q1b"
+    },
+    {
+     "id": "bank:23A-B-Q1c",
+     "bankId": "23A-B-Q1c"
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "order": 4,
+   "boss": false,
+   "questions": [
+    {
+     "id": "C04-Q1",
+     "question": "$A$ מקיימת $A^2+2A-3I=0$. מהי $A^{-1}$ ?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$\\frac13(A+2I)$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$-\\frac13(A+2I)$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$\\frac13(A-2I)$"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "$A+2I$"
+      }
+     ]
+    },
+    {
+     "id": "C04-Q2",
+     "question": "$A$ ריבועית, $A^2=A$ וגם $A\\neq I$. האם $A$ הפיכה?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "לא, אילו הייתה הפיכה היינו מקבלים $A=I$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "כן, ו-$A^{-1}=A$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "כן, כי $A\\neq0$"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "אי אפשר לדעת"
+      }
+     ]
+    },
+    {
+     "id": "bank:23A-B-Q1a",
+     "bankId": "23A-B-Q1a"
+    },
+    {
+     "id": "bank:23B-B-Q1c",
+     "bankId": "23B-B-Q1c"
+    },
+    {
+     "id": "bank:24A-A-Q1a",
+     "bankId": "24A-A-Q1a"
+    },
+    {
+     "id": "bank:22A-A-Q1b",
+     "bankId": "22A-A-Q1b"
+    }
+   ]
+  },
+  {
+   "id": "C05",
+   "order": 5,
+   "boss": false,
+   "questions": [
+    {
+     "id": "C05-Q1",
+     "question": "איזו מטריצה אלמנטרית מסדר $3\\times3$ מבצעת את הפעולה $R_3\\to R_3-2R_1$ ?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$\\begin{pmatrix}1&0&0\\\\0&1&0\\\\-2&0&1\\end{pmatrix}$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$\\begin{pmatrix}1&0&-2\\\\0&1&0\\\\0&0&1\\end{pmatrix}$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$\\begin{pmatrix}1&0&0\\\\0&1&0\\\\2&0&1\\end{pmatrix}$"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "$\\begin{pmatrix}-2&0&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}$"
+      }
+     ]
+    },
+    {
+     "id": "C05-Q2",
+     "question": "מהי ההפכית של $E=\\begin{pmatrix}1&0\\\\3&1\\end{pmatrix}$ ?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$\\begin{pmatrix}1&0\\\\-3&1\\end{pmatrix}$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$\\begin{pmatrix}1&-3\\\\0&1\\end{pmatrix}$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$\\begin{pmatrix}1&0\\\\\\frac13&1\\end{pmatrix}$"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "$\\begin{pmatrix}1&0\\\\3&1\\end{pmatrix}$"
+      }
+     ]
+    },
+    {
+     "id": "C05-Q3",
+     "question": "$E=\\begin{pmatrix}0&1&0\\\\1&0&0\\\\0&0&1\\end{pmatrix}$ ו-$A$ מסדר $3\\times3$. מה עושה הכפל $EA$ ?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "מחליף את השורה הראשונה והשנייה של $A$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "מחליף את העמודה הראשונה והשנייה של $A$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "מחליף את השורה הראשונה והשלישית של $A$"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "משחלף את $A$"
+      }
+     ]
+    },
+    {
+     "id": "C05-Q4",
+     "step": {
+      "type": "numeric",
+      "prompt": "$E=\\begin{pmatrix}1&0&0\\\\0&5&0\\\\0&0&1\\end{pmatrix}$. מהו האיבר בשורה $2$ ובעמודה $2$ של $E^{-1}$ ?"
+     }
+    },
+    {
+     "id": "bank:21B-B-Q1a",
+     "bankId": "21B-B-Q1a"
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "order": 6,
+   "boss": false,
+   "questions": [
+    {
+     "id": "C06-Q1",
+     "step": {
+      "type": "order",
+      "prompt": "סדרו את שלבי החישוב של ההפכית של $A=\\begin{pmatrix}1&2\\\\3&7\\end{pmatrix}$.",
+      "lines": [
+       "$R_2\\to R_2-3R_1$ נותן את השורה $(0\\ \\ 1\\,|\\,-3\\ \\ 1)$",
+       "$R_1\\to R_1-2R_2$ נותן את השורה $(1\\ \\ 0\\,|\\,7\\ \\ -2)$",
+       "קוראים מצד ימין: $A^{-1}=\\begin{pmatrix}7&-2\\\\-3&1\\end{pmatrix}$",
+       "כותבים את $(A|I)$ עם השורות $(1\\ \\ 2\\,|\\,1\\ \\ 0)$ ו-$(3\\ \\ 7\\,|\\,0\\ \\ 1)$"
+      ]
+     }
+    },
+    {
+     "id": "C06-Q2",
+     "question": "בזמן הדירוג של $(A|I)$ התקבלה בצד שמאל שורה שכולה אפסים. מה אפשר להסיק?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$A$ אינה הפיכה"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$A$ הפיכה וההפכית שלה מכילה שורת אפסים"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "צריך להחליף שורות ולהמשיך, ובסוף תתקבל $I$"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "$A=0$"
+      }
+     ]
+    },
+    {
+     "id": "C06-Q3",
+     "step": {
+      "type": "numeric",
+      "prompt": "מהו האיבר בשורה $2$ ובעמודה $1$ של ההפכית של $\\begin{pmatrix}1&0&0\\\\2&1&0\\\\0&0&1\\end{pmatrix}$ ?"
+     }
+    },
+    {
+     "id": "bank:22A-A-Q3a",
+     "bankId": "22A-A-Q3a"
+    },
+    {
+     "id": "bank:23A-A-Q3a",
+     "bankId": "23A-A-Q3a"
+    },
+    {
+     "id": "bank:22B-B-Q3a",
+     "bankId": "22B-B-Q3a"
+    }
+   ]
+  },
+  {
+   "id": "C07",
+   "order": 7,
+   "boss": false,
+   "questions": [
+    {
+     "id": "C07-Q1",
+     "question": "$A$ דורגה ל-$I$ בפעולה $E_1$ ואחריה בפעולה $E_2$. מהי $A^{-1}$ ?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$E_2E_1$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$E_1E_2$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$E_1^{-1}E_2^{-1}$"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "$E_2^{-1}E_1^{-1}$"
+      }
+     ]
+    },
+    {
+     "id": "C07-Q2",
+     "question": "$A$ דורגה ל-$I$ בפעולה $E_1$ ואחריה בפעולה $E_2$. איך כותבים את $A$ כמכפלה של אלמנטריות?",
+     "options": [
+      {
+       "id": "a",
+       "type": "text",
+       "value": "$A=E_1^{-1}E_2^{-1}$"
+      },
+      {
+       "id": "b",
+       "type": "text",
+       "value": "$A=E_2^{-1}E_1^{-1}$"
+      },
+      {
+       "id": "c",
+       "type": "text",
+       "value": "$A=E_2E_1$"
+      },
+      {
+       "id": "d",
+       "type": "text",
+       "value": "$A=E_1E_2$"
+      }
+     ]
+    },
+    {
+     "id": "C07-Q3",
+     "step": {
+      "type": "numeric",
+      "prompt": "$E_1=\\begin{pmatrix}1&0\\\\-3&1\\end{pmatrix}$ ו-$E_2=\\begin{pmatrix}1&-2\\\\0&1\\end{pmatrix}$. מהו האיבר בשורה $1$ ובעמודה $1$ של $E_2E_1$ ?"
+     }
+    },
+    {
+     "id": "bank:22A-A-Q3b",
+     "bankId": "22A-A-Q3b"
+    },
+    {
+     "id": "bank:23A-A-Q3b",
+     "bankId": "23A-A-Q3b"
+    },
+    {
+     "id": "bank:21A-B-Q3a",
+     "bankId": "21A-B-Q3a"
+    }
+   ]
+  },
+  {
+   "id": "C08",
+   "order": 8,
+   "boss": true,
+   "questions": [
+    {
+     "id": "bank:25A-A-Q3a",
+     "bankId": "25A-A-Q3a"
+    },
+    {
+     "id": "bank:25A-B-Q3a",
+     "bankId": "25A-B-Q3a"
+    },
+    {
+     "id": "bank:24A-A-Q3a",
+     "bankId": "24A-A-Q3a"
+    },
+    {
+     "id": "bank:24A-A-Q3b",
+     "bankId": "24A-A-Q3b"
+    },
+    {
+     "id": "bank:21A-A-Q1a",
+     "bankId": "21A-A-Q1a"
+    },
+    {
+     "id": "bank:21A-A-Q1b",
+     "bankId": "21A-A-Q1b"
+    }
+   ]
+  }
+ ]
+}

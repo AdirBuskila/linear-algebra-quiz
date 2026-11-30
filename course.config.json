@@ -1,7 +1,7 @@
 {
   "slug": "linear-algebra",
-  "titleHe": "אלגברה ליניארית",
-  "descriptionHe": "תרגול מבחנים - אלגברה ליניארית",
+  "titleHe": "אלגברה לינארית וייצוג נתונים – חלק א",
+  "descriptionHe": "תרגול מבחנים - אלגברה לינארית וייצוג נתונים – חלק א",
   "accent": "#818cf8",
   "accent2": "#7c3aed",
   "sourceFolder": "C:/Users/Adir/Desktop/BSC/שנה א/סמסטר א/אלגברה לינארית",
@@ -127,6 +127,13 @@
   ],
   "needHelp": [
     {
+      "id": "vectors_complex",
+      "titleHe": "וקטורים ומספרים מרוכבים",
+      "icon": "🧭",
+      "topic": "complex_numbers",
+      "entryLabelHe": "צריך עזרה בוקטורים ובמספרים מרוכבים?"
+    },
+    {
       "id": "param_systems",
       "titleHe": "מערכות משוואות עם פרמטר",
       "icon": "🧩",
@@ -134,22 +141,36 @@
       "entryLabelHe": "צריך עזרה במערכות משוואות עם פרמטר?"
     },
     {
+      "id": "matrix_inverse",
+      "titleHe": "מטריצות ומטריצה הפיכה",
+      "icon": "🔢",
+      "topic": "rank_inverse",
+      "entryLabelHe": "צריך עזרה במטריצות ובמטריצה הפיכה?"
+    },
+    {
+      "id": "determinants",
+      "titleHe": "דטרמיננטות",
+      "icon": "🧮",
+      "topic": "determinants",
+      "entryLabelHe": "צריך עזרה בדטרמיננטות?"
+    },
+    {
       "id": "basis_dim",
-      "titleHe": "תת-מרחבים, בסיס ומימד",
+      "titleHe": "חלק ב · תת-מרחבים, בסיס ומימד",
       "icon": "📐",
       "topic": "vector_spaces",
       "entryLabelHe": "צריך עזרה בתת-מרחבים, בסיס ומימד?"
     },
     {
       "id": "kernel_image",
-      "titleHe": "העתקות לינאריות: גרעין ותמונה",
+      "titleHe": "חלק ב · העתקות לינאריות: גרעין ותמונה",
       "icon": "🔀",
       "topic": "linear_maps",
       "entryLabelHe": "צריך עזרה בגרעין ותמונה?"
     },
     {
       "id": "diagonalization",
-      "titleHe": "ליכסון",
+      "titleHe": "חלק ב · ליכסון",
       "icon": "♦️",
       "topic": "eigen_diagonalization",
       "entryLabelHe": "צריך עזרה בליכסון?"

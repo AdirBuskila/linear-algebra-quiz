@@ -138,7 +138,7 @@ bank stats. The last level is the **boss** (`boss: true`): built from real exam 
 practice on the course topic.
 
 **Config** (`course.config.json`): `"needHelp": [{"id","titleHe","icon","topic","entryLabelHe","introHe?"}]`
-(0-5 entries; `id` = the folder `courses/<id>/`, `[A-Za-z0-9_-]+`; `topic` from the closed topics list). An empty list
+(0-8 entries; `id` = the folder `courses/<id>/`, `[A-Za-z0-9_-]+`; `topic` from the closed topics list). An empty list
 hides the header entry and the start-screen cards.
 
 **Files**: `courses/<id>/<LEVEL>.js` (source, hand-written -- like `tools/raw`, they are the source of truth) ->
