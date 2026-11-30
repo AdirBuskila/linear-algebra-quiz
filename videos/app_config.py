@@ -13,12 +13,15 @@ SIM_PATHS = ["tools/verify/needhelp"]
 # same order, names and icons as course.config.json "needHelp" (the order course-ui.js shows). The guided levels are
 # C01.. in every course, so a video id is the course letter + the level number: B03 = basis_dim/C03.
 COURSES = [
+    ("vectors_complex", "וקטורים ומספרים מרוכבים", "🧭"),
     ("param_systems", "מערכות משוואות עם פרמטר", "🧩"),
+    ("matrix_inverse", "מטריצות ומטריצה הפיכה", "🔢"),
+    ("determinants", "דטרמיננטות", "🧮"),
     ("basis_dim", "תת-מרחבים, בסיס ומימד", "📐"),
     ("kernel_image", "העתקות לינאריות: גרעין ותמונה", "🔀"),
     ("diagonalization", "ליכסון", "♦️"),
 ]
-LETTER = {"P": "param_systems", "B": "basis_dim", "K": "kernel_image", "D": "diagonalization"}
+LETTER = {"V": "vectors_complex", "M": "matrix_inverse", "T": "determinants", "P": "param_systems", "B": "basis_dim", "K": "kernel_image", "D": "diagonalization"}
 
 BONUS_GOAL = {}                      # {"K06a": "goal sentence"} for bonus videos (their own upload description)
 
