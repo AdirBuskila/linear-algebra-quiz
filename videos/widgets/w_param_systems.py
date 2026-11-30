@@ -16,6 +16,9 @@ Stage pieces (HTML with stable ids; class h = starts hidden):
   states(pfx, E, ...)      every recorded state of an Elim stacked in ONE grid cell (they overlap); ids {pfx}-s{k}.
                            Step k: do=hide(f"{pfx}-s{k-1}") + show(f"{pfx}-s{k}") — the matrix "changes in place".
   eqs(pfx, lines)          a system of equations, one line per equation ({pfx}-k)
+  cases(pfx, rows)         a classification table [(condition TeX, verdict html, 'one'|'none'|'inf'|'')], rows {pfx}-k
+Row ops with a parameter coefficient (add(2, -(k-1), 0)) get the tag R_3\\to R_3-(k-1)R_1; add/scale accept tex=
+to override the tag. Scaling by a parameter is the caller's responsibility (its zeros are separate cases).
 CSS classes start with ps- (all widget css files are merged into every video of the app).
 """
 import sympy as sp
@@ -43,6 +46,19 @@ def _coef(c):
     return ent(c)
 
 
+def _neg(c):
+    """True if a parameter coefficient reads better with its minus pulled out: -k, 1-k = -(k-1)"""
+    c = sp.expand(c)
+    return sp.Poly(c, *sorted(c.free_symbols, key=str)).LC() < 0
+
+
+def _sym_coef(c):
+    """a parameter coefficient in front of a row name: k -> 'k', k-1 -> '(k-1)'"""
+    c = sp.expand(c)
+    body = sp.latex(c).replace(" ", "")
+    return f"({body})" if c.is_Add else body
+
+
 def op_tex(kind, i, a=None, b=None):
     """rows 0-based in, 1-based out. swap: op_tex('swap', i, j); scale: op_tex('scale', i, c);
     add: op_tex('add', i, c, j) meaning R_i -> R_i + c R_j"""
@@ -50,7 +66,13 @@ def op_tex(kind, i, a=None, b=None):
     if kind == "swap":
         return f"{R(i)}\\leftrightarrow {R(a)}"
     if kind == "scale":
+        if sp.sympify(a).free_symbols:
+            return f"{R(i)}\\to {_sym_coef(a)}{R(i)}"
         return f"{R(i)}\\to {_coef(a)}{R(i)}"
+    if sp.sympify(a).free_symbols:                       # a parameter coefficient: R_2\to R_2-(k-1)R_1
+        c = sp.sympify(a)
+        neg = _neg(c)
+        return f"{R(i)}\\to {R(i)}{'-' if neg else '+'}{_sym_coef(-c if neg else c)}{R(b)}"
     c = sp.Rational(a)
     sign = "+" if c > 0 else "-"
     return f"{R(i)}\\to {R(i)}{sign}{_coef(abs(c))}{R(b)}"
@@ -79,20 +101,20 @@ class Elim:
         N.row_swap(i, j)
         return self._push(N, op_tex("swap", i, j), (i, j))
 
-    def scale(self, i, c):
+    def scale(self, i, c, tex=None):
         c = sp.sympify(c)
         assert c != 0
         N = self.M.copy()
         N[i, :] = c * N[i, :]
         N = N.applyfunc(sp.expand)
-        return self._push(N, op_tex("scale", i, c), (i,))
+        return self._push(N, tex or op_tex("scale", i, c), (i,))
 
-    def add(self, i, c, j):
+    def add(self, i, c, j, tex=None):
         assert i != j and c != 0
         N = self.M.copy()
         N[i, :] = N[i, :] + sp.sympify(c) * N[j, :]
         N = N.applyfunc(sp.expand)
-        return self._push(N, op_tex("add", i, c, j), (i,))
+        return self._push(N, tex or op_tex("add", i, c, j), (i,))
 
     def pivots(self):
         out, last = [], -1
@@ -165,3 +187,15 @@ def eqs(pfx, lines, size=44, hidden=True):
     """a system of equations, each line its own id {pfx}-k, with a left brace"""
     rows = "".join(f'<div id="{pfx}-{k}" class="ps-eq{" h" if hidden else ""}">${t}$</div>' for k, t in enumerate(lines))
     return f'<div class="ps-sys" id="{pfx}" dir="ltr" style="font-size:{size}px">{rows}</div>'
+
+
+def cases(pfx, rows, size=34, hidden=True):
+    """a classification table, one row per case: rows = [(condition TeX, verdict html, kind)] with kind in
+    'one' (unique), 'none' (no solution), 'inf' (infinitely many), '' (neutral). Row k has id {pfx}-k (hidden unless
+    hidden=False); the whole block is {pfx}. Plain flow layout (no absolute items)."""
+    out = []
+    for k, (cond, verdict, kind) in enumerate(rows):
+        h = " h" if hidden else ""
+        out.append(f'<div id="{pfx}-{k}" class="ps-case{h}"><span class="ps-cond" dir="ltr">${cond}$</span>'
+                   f'<span class="ps-verd ps-{kind or "neu"}">{verdict}</span></div>')
+    return f'<div id="{pfx}" class="ps-cases" style="font-size:{size}px">{"".join(out)}</div>'
