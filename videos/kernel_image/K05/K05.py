@@ -36,8 +36,8 @@ assert EX.M == sp.Matrix([[1, 2, 8, 1], [0, 1, 3, 1], [0, 0, 0, 0]])
 assert AX.rank() == 2 and 4 - AX.rank() == 2
 MX = w.states("mx", EX, size=44, pivots_last=[(0, 0), (1, 1)], gap=40)
 
-STEM = (f'<div class="qstem"><span class="qid">{Q["id"]}</span>$T:M_{{2\\times2}}\\to\\mathbb{{R}}_2[x]$,'
-        '<div dir="ltr" style="text-align:center;margin:6px 0;font-size:20px">$T\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=(a+2b+8c+d)+(-3a+2b+5d)x+(a+b+5c)x^2$</div>'
+STEM = (f'<div class="qstem" style="line-height:1.2"><span class="qid">{Q["id"]}</span>$T:M_{{2\\times2}}\\to\\mathbb{{R}}_2[x]$,'
+        '<div dir="ltr" style="text-align:center;margin:2px 0;font-size:28px">$T\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=(a+2b+8c+d)$<br>$+(-3a+2b+5d)x+(a+b+5c)x^2$</div>'
         'האם $T$ הפיכה? נמקו!</div>')
 
 # ---------------------------------------------------------------- scenes

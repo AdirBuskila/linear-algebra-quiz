@@ -57,9 +57,10 @@ ID = bd.lines("id", ["W_1+W_2=\\{w_1+w_2\\}", "W_1+W_2=\\mathrm{Sp}(B_1\\cup B_2
                      "\\dim(W_1+W_2)\\le\\dim W_1+\\dim W_2"], size=44, gap=40)
 mt = lambda M: bd.pmat(M)
 EXM = bd.lines("x", [mt(A3) + "=5" + mt(A1) + "+3" + mt(A2) + "\\ \\Rightarrow\\ \\dim W_1=2",
-                     "a=c+d-b:\\ \\ " + mt(G) + "=b" + mt(B1) + "+c" + mt(B2) + "+d" + mt(B3),
+                     "\\begin{array}{l}a=c+d-b:\\\\ " + mt(G) + "=b" + mt(B1) + "\\\\ \\qquad+c" + mt(B2)
+                     + "\\\\ \\qquad+d" + mt(B3) + "\\end{array}",
                      "\\dim W_2=3", mt(A1) + ":\\ \\ 1+1=2\\neq0+0", "\\dim(W_1+W_2)=4=\\dim M_{2\\times2}"],
-               size=26, gap=22)
+               size=32, gap=22)
 
 STEM = (f'<div class="qstem"><span class="qid">{Q["id"]}</span>ב-$M_{{2\\times2}}$: '
         f'$W_1=\\mathrm{{Sp}}\\left\\{{{mt(A1)},{mt(A2)},{mt(A3)}\\right\\}}$, $\\ W_2=\\{{a+b=c+d\\}}$. '

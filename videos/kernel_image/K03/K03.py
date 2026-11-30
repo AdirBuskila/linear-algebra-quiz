@@ -52,7 +52,7 @@ assert "2+x^2" in Q["solution"].replace(" ", "") and "-1+x^3" in Q["solution"].r
 MX = w.states("mx", EX, bar=4, size=40, pivots_last=EX.pivots(), head=["a", "b", "c", "d"], gap=36)
 
 STEM = (f'<div class="qstem"><span class="qid">{Q["id"]}</span>$T:\\mathbb{{R}}_3[x]\\to\\mathbb{{R}}_3[x]$,'
-        '<div dir="ltr" style="text-align:center;margin:6px 0;font-size:21px">$T(a+bx+cx^2+dx^3)=(a-2c+d)+(b+2c-a-d)x^2+bx^3$</div>'
+        '<div dir="ltr" style="text-align:center;margin:6px 0;font-size:28px">$T(a+bx+cx^2+dx^3)=$<br>$(a-2c+d)+(b+2c-a-d)x^2+bx^3$</div>'
         'חשבו את $\\mathrm{Ker}\\,T$ ואת $\\dim\\mathrm{Ker}\\,T$.</div>')
 
 # ---------------------------------------------------------------- scenes

@@ -48,7 +48,7 @@ assert all(v[0] == v[2] == v[3] for v in (AX[:, 0], AX[:, 1]))
 MX = w.states("mx", EX, size=42, pivots_last=[(0, 0), (1, 1)], gap=40)
 
 STEM = (f'<div class="qstem"><span class="qid">{Q["id"]}</span>$T:\\mathbb{{R}}_2[x]\\to\\mathbb{{R}}^4$ לינארית,'
-        '<div dir="ltr" style="text-align:center;margin:6px 0;font-size:22px">$T(1)=(1,1,1,1),\\ T(x)=(1,2,1,1),\\ T(x^2)=(11,12,11,11)$</div>'
+        '<div dir="ltr" style="text-align:center;margin:2px 0;font-size:28px">$T(1)=(1,1,1,1),\\ T(x)=(1,2,1,1),$<br>$T(x^2)=(11,12,11,11)$</div>'
         'מצאו מימד ובסיס של $\\mathrm{Im}\\,T$ ושל $\\mathrm{Ker}\\,T$.</div>')
 
 # ---------------------------------------------------------------- scenes
