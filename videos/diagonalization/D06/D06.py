@@ -100,7 +100,7 @@ idea = Scene("idea", "דוגמה", [
       say="והמלכודת: אם הופכים את הסדר רק בדִּי, העמודה הראשונה מוכפלת באחת במקום בשש.",
       do=hide("eq-ok") + show("grow", "i-t")),
     P("ארבע, אחת לא שווה לעשרים וארבע, שש. השוויון נשבר.", hold=0.4),
-], stage=f'<div class="dg-col">{EQ1}{EQ}</div>',
+], stage=w.col(EQ1, EQ),
    panel=st.card("i-1", "rule", "🔑 עמודה $j$ של $P$: הוקטור של האיבר $j$ ב-$D$")
          + st.card("i-2", "plain", "$PD$: כל עמודה כפול הערך שלה")
          + st.card("i-3", "rule", "🔑 בודקים $AP=PD$ בשני האגפים")
@@ -141,12 +141,12 @@ exam = Scene("exam", "שאלה ממבחן", [
     P("ושימו לב: ערך עצמי אפס מותר. אבל עמודה של אפסים ב-$P$ אסורה, כי וקטור עצמי אינו וקטור האפס.",
       say="ושימו לב: ערך עצמי אפס מותר. אבל עמודה של אפסים בפִּי אסורה, כי וקטור עצמי אינו וקטור האפס.",
       do=hide("xc-col-0") + show("x-t"), hold=0.5),
-], stage=f'<div class="dg-col">{XB}{XB1}{XP}{XC}</div>',
+], stage=w.col(w.stack("xst", [w.col(XB, XB1), w.col(XP, XC)])),
    panel=STEM
-         + st.card("x-1", "ex", "$\\lambda=0,\\ 1,\\ -1$")
-         + st.card("x-2", "rule", "🔑 שלושה ערכים שונים: ניתנת ללכסון")
-         + st.card("x-3", "plain", "$(-1,-1,1)^T,\\ (-1,-2,1)^T,\\ (-3,-1,2)^T$")
-         + st.card("x-4", "rule", "🔑 $BP=PD$ ✓")
+         + st.card("x-1", "plain", "$\\lambda=0,\\ 1,\\ -1$")
+         + st.card("x-2", "plain", "🔑 שלושה ערכים שונים: ניתנת ללכסון")
+         + st.card("x-3", "plain", "$\\lambda=-1$: $\\ (-3,-1,2)^T$")
+         + st.card("x-4", "plain", "🔑 $BP=PD$ ✓")
          + st.card("x-t", "trap", "⚠️ $\\lambda=0$ מותר; עמודת אפסים ב-$P$ אסורה"))
 
 recap = Scene("recap", "סיכום", [

@@ -38,16 +38,16 @@ assert AX * c == S([5, 4, 6]) and w.multiple(AX, c) is None
 assert [sp.Rational(5, 1), sp.Rational(4, 2)] == [5, 2]                 # the ratios differ: 5, 2, (6/0 undefined)
 
 # ---------------------------------------------------------------- stage pieces
-PL = w.plane("pl", [("v", (1, 1), "a", "v"), ("av", (3, 3), "a", "Av"), ("u", (1, 0), "b", "u"),
+PL = w.plane("pl", [("v", (1, 1), "a", "v", (-34, -4)), ("av", (3, 3), "a", "Av"), ("u", (1, 0), "b", "u"),
                     ("au", (2, 1), "c", "Au")], w=500, h=500, lim=4)
 
 E1A = w.row(w.mat("e1a", A1, size=46), w.mat("e1v", v1, size=46), ("e1eq", "="),
-            w.mat("e1r", A1 * v1, size=46, reveal=True), ("e1k", "=3"), w.mat("e1v2", v1, size=46, hidden=True), size=46)
+            w.mat("e1r", A1 * v1, size=46, reveal=True), ("e1k", "=3", "h"), w.mat("e1v2", v1, size=46, hidden=True), size=46)
 E1B = w.row(w.mat("e1b", A1, size=46), w.mat("e1u", u1, size=46), ("e1beq", "="),
             w.mat("e1ru", A1 * u1, size=46, reveal=True), size=46, pfx="e1bw", hidden=True)
 
 E2 = w.row(w.mat("e2a", A2, size=44), w.mat("e2v", v2, size=44), ("e2eq", "="),
-           w.mat("e2r", A2 * v2, size=44, reveal=True), ("e2k", "=3"), w.mat("e2v2", v2, size=44, hidden=True), size=44)
+           w.mat("e2r", A2 * v2, size=44, reveal=True), ("e2k", "=3", "h"), w.mat("e2v2", v2, size=44, hidden=True), size=44)
 
 EXA = w.mat("xa", AX, size=40, gap=30)
 def xrow(p, v):
@@ -76,7 +76,7 @@ idea = Scene("idea", "הרעיון", [
       say="בנוסחה: אֵיי כפול וִי שווה למדא כפול וִי. ומספר המתיחה, למדא, נקרא הערך העצמי."),
     P("ותנאי אחד חשוב: וקטור עצמי חייב להיות שונה מאפס.", do=show("i-3")),
     P("וקטור האפס מקיים את השוויון עם כל מספר, ולכן הוא לא נחשב.", hold=0.4),
-], stage=f'<div class="dg-col">{PL}</div>',
+], stage=w.col(PL),
    panel=st.card("i-1", "ex", "$A=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$: $\\ (1,1)^T\\mapsto(3,3)^T$")
          + st.card("i-2", "rule", "🔑 $\\vec v\\neq\\vec 0$ וקטור עצמי עם ערך עצמי $\\lambda$ אם $A\\vec v=\\lambda\\vec v$")
          + st.card("i-3", "trap", "⚠️ וקטור האפס <b>אינו</b> וקטור עצמי"))
@@ -94,7 +94,7 @@ ex1 = Scene("ex1", "דוגמה ראשונה", [
     P("כדי שזו תהיה כפולה של אחת, אפס, הרכיב השני חייב להיות אפס. אבל הוא אחת.",
       do=show("e1ru-c-1-0", "e1u-c-1-0")),
     P("אין מספר אחד שעובד לשני הרכיבים, ולכן אחת, אפס **אינו** וקטור עצמי.", do=show("a-3"), hold=0.4),
-], stage=f'<div class="dg-col">{E1A}{E1B}</div>',
+], stage=w.col(E1A, E1B),
    panel=st.card("a-1", "ex", "$A\\vec v=(3,3)^T=3\\,(1,1)^T$")
          + st.card("a-2", "rule", "🔑 $\\lambda=3$")
          + st.card("a-3", "trap", "⚠️ $(2,1)^T$ אינו כפולה של $(1,0)^T$: אותה כפולה בכל הרכיבים"))
@@ -108,7 +108,7 @@ ex2 = Scene("ex2", "מטריצה מסדר שלוש", [
     P("וזה שלוש פעמים אפס, אחת, אפס. לכן זה וקטור עצמי, עם ערך עצמי שלוש.",
       do=hide("e2a-col-1") + show("e2k", "e2v2", "b-2")),
     P("שימו לב: גם ערך עצמי יכול להיות אפס או שלילי. רק הוקטור אסור שיהיה אפס.", do=show("b-3"), hold=0.4),
-], stage=f'<div class="dg-col">{E2}</div>',
+], stage=w.col(E2),
    panel=st.card("b-1", "ex", "$A\\,(0,1,0)^T=$ העמודה השנייה של $A$")
          + st.card("b-2", "rule", "🔑 $(0,3,0)^T=3\\,(0,1,0)^T$, $\\ \\lambda=3$")
          + st.card("b-3", "plain", "$\\lambda$ יכול להיות $0$ או שלילי; $\\vec v$ לא יכול להיות $\\vec 0$"))
@@ -123,14 +123,14 @@ exam = Scene("exam", "שאלה בסגנון מבחן", [
       do=hide("xp") + show("xq", "xq-r-v-0-0", "xa-row-0")),
     P("ברכיב השני: שתיים פחות אחת, אחת. ובשלישי: שתיים פחות שתיים, אפס.",
       do=hide("xa-row-0") + show("xq-r-v-1-0", "xq-r-v-2-0")),
-    P("קיבלנו מינוס אחת, אחת, אפס: זה מינוס פעם הוקטור. וקטור עצמי, עם ערך עצמי מינוס אחת.", do=show("x-2")),
+    P("קיבלנו מינוס אחת, אחת, אפס: זה מינוס אחת כפול הוקטור. וקטור עצמי, עם ערך עצמי מינוס אחת.", do=show("x-2")),
     P("השלישי: אחת, שתיים, אפס. מתקבל חמש, ארבע, שש.",
       do=hide("xq") + show("xr", "xr-r-v-0-0", "xr-r-v-1-0", "xr-r-v-2-0")),
     P("והמלכודת: הרכיב הראשון גדל פי חמש, אבל השני רק פי שתיים. אין כפולה אחת.",
       do=show("xr-r-c-0-0", "xr-r-c-1-0", "x-t")),
     P("וגם הרכיב השלישי: אפס לא יכול להפוך לשש בשום כפל. לכן הוקטור השלישי אינו וקטור עצמי.",
       do=show("xr-r-c-2-0", "x-3"), hold=0.5),
-], stage=f'<div class="dg-col">{EXA}{XR}</div>',
+], stage=w.col(EXA, XR),
    panel=STEM
          + st.card("x-1", "rule", "🔑 $(1,1,1)^T$: $\\ \\lambda=5$")
          + st.card("x-2", "rule", "🔑 $(1,-1,0)^T$: $\\ \\lambda=-1$")

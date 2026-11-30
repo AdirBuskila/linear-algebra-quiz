@@ -69,9 +69,9 @@ X2P = [f'<div id="p2-{k}" class="dg-big h">${t}$</div>' for k, t in enumerate([
     "\\lambda(\\lambda-3)-(-1)\\cdot2", "=\\lambda^2-3\\lambda+2=(\\lambda-1)(\\lambda-2)"])]
 
 XF = w.row(w.mat("xf", [["a-\\lambda", "b"], ["c", "d-\\lambda"]], size=44, kind="d", tex=True),
-           ("xf-eq", "=\\lambda^2-(a+d)\\lambda+ad-bc"), size=44)
+           ("xf-eq", "=\\lambda^2-(a+d)\\lambda+ad-bc", "h"), size=44)
 XT = w.row(w.mat("xt", [["a-\\lambda", "c"], ["b", "d-\\lambda"]], size=44, kind="d", tex=True),
-           ("xt-eq", "=\\lambda^2-(a+d)\\lambda+ad-cb"), size=44, pfx="xtw", hidden=True)
+           ("xt-eq", "=\\lambda^2-(a+d)\\lambda+ad-cb", "h"), size=44, pfx="xtw", hidden=True)
 XTR = w.row(w.mat("xtr", A2.T, size=40), w.mat("xtv", [1, 1], size=40), "=", w.mat("xtrr", A2.T * S([1, 1]), size=40),
             size=40, pfx="xtrw", hidden=True)
 
@@ -100,7 +100,7 @@ idea = Scene("idea", "הרעיון", [
     P("הדטרמיננטה הזו היא פולינום ב-$\\lambda$, והוא נקרא **הפולינום האופייני**.",
       say="הדטרמיננטה הזו היא פולינום בלמדא, והוא נקרא הפולינום האופייני."),
     P("הערכים העצמיים הם בדיוק השורשים שלו.", do=show("i-3"), hold=0.4),
-], stage=f'<div class="dg-col">{DEF}{PDEF}</div>',
+], stage=w.col(DEF, PDEF),
    panel=st.card("i-1", "plain", "מחפשים $\\vec v\\neq\\vec 0$ שפותר מערכת הומוגנית")
          + st.card("i-2", "plain", "יש פתרון לא טריוויאלי $\\iff$ $\\lambda I-A$ לא הפיכה")
          + st.card("i-3", "rule", "🔑 $p(\\lambda)=\\det(\\lambda I-A)$, הערכים העצמיים הם השורשים"))
@@ -165,12 +165,12 @@ exam = Scene("exam", "שאלה ממבחן", [
       say="והמלכודת: אותם ערכים עצמיים, לא אותם וקטורים. לדוגמה, אחת, אחת שייך לערך אחת של המטריצה הקודמת.",
       do=show("xtrw", "x-t")),
     P("אבל המשוחלפת שולחת אותו למינוס שתיים, ארבע, שאינו כפולה שלו.", hold=0.5),
-], stage=f'<div class="dg-col">{XF}{XT}{XTR}</div>',
+], stage=w.col(XF, XT, XTR),
    panel=STEM
          + st.card("x-1", "ex", "$F=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix},\\ F^T=\\begin{pmatrix}a&c\\\\b&d\\end{pmatrix}$")
          + st.card("x-n", "plain", "$\\det(F-\\lambda I)=\\det(\\lambda I-F)$ בסדר 2")
-         + st.card("x-2", "rule", "🔑 אותו פולינום אופייני")
-         + st.card("x-3", "rule", "🔑 אותם שורשים = אותם ערכים עצמיים")
+         + st.card("x-2", "plain", "אותו פולינום אופייני")
+         + st.card("x-3", "plain", "🔑 אותם שורשים = אותם ערכים עצמיים")
          + st.card("x-t", "trap", "⚠️ הוקטורים העצמיים יכולים להיות שונים"))
 
 recap = Scene("recap", "סיכום", [

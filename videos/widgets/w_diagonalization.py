@@ -16,7 +16,7 @@ Stage pieces (HTML with stable ids; class h = starts hidden):
   row(*parts)              items side by side (ltr); strings are TeX ($..$ added)
   stack(pfx, layers)       several pieces drawn in the same spot (show one, hide the previous)
   steps(pfx, E, ...)       every state of an Elim (rhs column dropped) stacked, ids {pfx}-s{k}, with its op tag
-  plane(pfx, arrows, ...)  a small SVG plane with arrows [(id, (x, y), color class, label)]
+  plane(pfx, arrows, ...)  a small SVG plane with arrows [(id, (x, y), color class, label[, (dx, dy) label offset])]
 """
 import sympy as sp
 import w_param_systems as ps
@@ -97,8 +97,9 @@ def mat(pfx, M, size=44, hidden=False, kind="p", gap=34, reveal=False, cls="", t
 def row(*parts, pfx=None, hidden=False, size=None, gap=22):
     items = []
     for p in parts:
-        if isinstance(p, tuple):                 # (id, TeX): a piece that can be shown on its own
-            items.append(f'<span id="{p[0]}" class="dg-sym h">${p[1]}$</span>')
+        if isinstance(p, tuple):                 # (id, TeX) visible with an id; (id, TeX, "h") starts hidden
+            hh = " h" if len(p) > 2 else ""
+            items.append(f'<span id="{p[0]}" class="dg-sym{hh}">${p[1]}$</span>')
         elif p.lstrip().startswith("<"):
             items.append(p)
         else:
@@ -117,7 +118,7 @@ def steps(pfx, E, size=44, gap=34):
     for k, (M, tex, rows) in enumerate(E.states):
         P = M[:, :-1]
         tag = f'<span class="dg-op">${tex}$</span>' if tex else '<span class="dg-op"></span>'
-        out.append(f'<div id="{pfx}-s{k}" class="dg-layer h">{row(mat(f"{pfx}-s{k}-m", P, size=size, gap=gap), tag)}</div>')
+        out.append(f'<div id="{pfx}-s{k}" class="dg-layer h">{row(mat(f"{pfx}-s{k}-m", P, size=size, gap=gap), tag, size=size)}</div>')
     return stack(pfx, out)
 
 
@@ -136,10 +137,17 @@ def plane(pfx, arrows, w=520, h=520, lim=4, hidden=False):
         o.append(f'<line class="dg-gl" x1="10" y1="{cy + t * k}" x2="{w - 10}" y2="{cy + t * k}"/>')
     o.append(f'<line class="dg-ax" x1="10" y1="{cy}" x2="{w - 10}" y2="{cy}"/>'
              f'<line class="dg-ax" x1="{cx}" y1="10" x2="{cx}" y2="{h - 10}"/>')
-    for aid, (x, y), c, lab in arrows:
+    for arr in arrows:
+        aid, (x, y), c, lab = arr[:4]
+        dx, dy = arr[4] if len(arr) > 4 else (12, -10)
         X, Y = cx + x * k, cy - y * k
         o.append(f'<g id="{pfx}-{aid}" class="h"><line class="dg-ar-{c}" x1="{cx}" y1="{cy}" x2="{X}" y2="{Y}" '
                  f'marker-end="url(#{pfx}-m{c})"/>'
-                 f'<text class="dg-lab dg-lab-{c}" x="{X + 12}" y="{Y - 10}">{lab}</text></g>')
+                 f'<text class="dg-lab dg-lab-{c}" x="{X + dx}" y="{Y + dy}">{lab}</text></g>')
     o.append("</svg>")
     return "".join(o)
+
+
+def col(*parts):
+    """pieces stacked vertically (a dg-col)"""
+    return f'<div class="dg-col">{"".join(parts)}</div>'

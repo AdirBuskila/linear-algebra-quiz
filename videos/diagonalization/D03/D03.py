@@ -60,7 +60,8 @@ for v in ("-1\\\\1\\\\0", "-1\\\\0\\\\1", "0\\\\0\\\\1"):
 K1 = w.stack("k1", [w.steps("e6", E6, size=46), w.steps("e1", E1, size=46)])
 K2 = w.row(w.mat("k2", M2, size=44), size=44)
 XB = w.mat("xb", MB, size=36, kind="d", gap=26)
-XP = '<div id="xp" class="dg-big h" style="font-size:40px">$(\\lambda-2)\\begin{vmatrix}\\lambda-3&0\\\\-1&\\lambda-4\\end{vmatrix}=(\\lambda-2)(\\lambda-3)(\\lambda-4)$</div>'
+XP = w.row("(\\lambda-2)", w.mat("xpm", minor, size=36, kind="d", gap=24), "=(\\lambda-2)(\\lambda-3)(\\lambda-4)",
+           size=36, pfx="xp", hidden=True)
 XS = w.stack("xs", [w.steps("x2", EB2, size=38, gap=28), w.steps("x3", EB3, size=38, gap=28),
                     w.steps("x4", EB4, size=38, gap=28)])
 
@@ -152,12 +153,12 @@ exam = Scene("exam", "שאלה ממבחן", [
     P("והמלכודת: לא מסיימים בלי בדיקה. למשל, $B$ שולחת את מינוס אחת, אפס, אחת למינוס שלוש, אפס, שלוש. פי שלוש.",
       say="והמלכודת: לא מסיימים בלי בדיקה. למשל, בִּי שולחת את מינוס אחת, אפס, אחת, למינוס שלוש, אפס, שלוש. פי שלוש.",
       do=show("x-t"), hold=0.5),
-], stage=f'<div class="dg-col">{XB}{XP}{XS}</div>',
+], stage=w.col(w.stack("xst", [w.col(XB, XP), XS])),
    panel=STEM
-         + st.card("x-1", "ex", "$p(\\lambda)=(\\lambda-2)(\\lambda-3)(\\lambda-4)$")
-         + st.card("x-2", "rule", "🔑 $\\lambda=2$: $\\ (-1,1,0)^T$")
-         + st.card("x-3", "rule", "🔑 $\\lambda=3$: $\\ (-1,0,1)^T$")
-         + st.card("x-4", "rule", "🔑 $\\lambda=4$: $\\ (0,0,1)^T$")
+         + st.card("x-1", "plain", "🔑 $\\lambda=2,\\ 3,\\ 4$")
+         + st.card("x-2", "plain", "$\\lambda=2$: $\\ (-1,1,0)^T$")
+         + st.card("x-3", "plain", "$\\lambda=3$: $\\ (-1,0,1)^T$")
+         + st.card("x-4", "plain", "$\\lambda=4$: $\\ (0,0,1)^T$")
          + st.card("x-t", "trap", "⚠️ בודקים $B\\vec v=\\lambda\\vec v$ לכל וקטור"))
 
 recap = Scene("recap", "סיכום", [

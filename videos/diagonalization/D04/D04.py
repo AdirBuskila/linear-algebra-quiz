@@ -56,13 +56,12 @@ assert "\\frac23" in Q["solution"] and "2\\\\1\\\\0" in Q["solution"]
 
 # ---------------------------------------------------------------- stage pieces
 XA = w.mat("ma", MA, size=40, kind="d", gap=28)
-XA1 = ('<div id="ma1" class="dg-big h" style="font-size:40px">$(\\lambda-3)\\begin{vmatrix}\\lambda-4&-1\\\\-1&\\lambda-4\\end{vmatrix}'
-       '$</div>')
+XA1 = w.row("(\\lambda-3)", w.mat("ma1m", m11, size=38, kind="d", gap=24), size=38, pfx="ma1", hidden=True)
 XA2 = '<div id="ma2" class="dg-big h" style="font-size:40px">$=(\\lambda-3)\\left[(\\lambda-4)^2-1\\right]=(\\lambda-3)^2(\\lambda-5)$</div>'
 CH = w.mat("ch", [["+", "-", "+"], ["-", "+", "-"], ["+", "-", "+"]], size=40, tex=True, hidden=True)
 XB = w.mat("mb", MB, size=38, kind="d", gap=26)
-XB1 = ('<div id="mb1" class="dg-big h" style="font-size:38px">$(\\lambda-3)\\begin{vmatrix}\\lambda-6&0\\\\-1&\\lambda-4\\end{vmatrix}'
-       '=(\\lambda-3)(\\lambda-6)(\\lambda-4)$</div>')
+XB1 = w.row("(\\lambda-3)", w.mat("mb1m", mb, size=36, kind="d", gap=24), "=(\\lambda-3)(\\lambda-6)(\\lambda-4)",
+            size=36, pfx="mb1", hidden=True)
 XB3 = w.stack("xb3", [w.steps("e3", E3, size=38, gap=26)])
 
 STEM = ('<div class="qstem"><span class="qid">21A-A-Q3c</span>נתונה $B=\\begin{pmatrix}6&0&2\\\\1&4&0\\\\0&0&3\\end{pmatrix}$. '
@@ -82,7 +81,7 @@ idea = Scene("idea", "הרעיון", [
     P("אם יש בה איבר אחד בלבד ששונה מאפס, מקבלים אותו כגורם, כפול דטרמיננטה קטנה מסדר שתיים.", do=show("i-2")),
     P("לכל מקום יש סימן, לפי לוח שחמט: פלוס בפינה, ומתחלפים בכל צעד.", do=show("ch")),
     P("על האלכסון הסימן תמיד פלוס. מחוץ לו, צריך לבדוק.", do=show("ch-c-1-1", "i-t"), hold=0.4),
-], stage=f'<div class="dg-col">{CH}</div>',
+], stage=w.col(CH),
    panel=st.card("i-1", "rule", "🔑 מפתחים לפי שורה או עמודה עם אפסים")
          + st.card("i-2", "plain", "איבר יחיד: הוא כפול דטרמיננטה $2\\times2$")
          + st.card("i-t", "trap", "⚠️ סימן המקום $(-1)^{i+j}$"))
@@ -102,7 +101,7 @@ ex1 = Scene("ex1", "דוגמה", [
     P("והמכפלה, ארבעים וחמש, צריכה להיות הדטרמיננטה של המטריצה. גם היא מפותחת לפי העמודה השנייה: שלוש כפול חמש עשרה.",
       do=show("a-4")),
     P("ושימו לב לשורש הכפול: שלוש נספר פעמיים, גם בסכום וגם במכפלה.", hold=0.4),
-], stage=f'<div class="dg-col">{XA}{XA1}{XA2}</div>',
+], stage=w.col(XA, XA1, XA2),
    panel=st.card("a-1", "ex", "פיתוח לפי עמודה 2, סימן $+$")
          + st.card("a-2", "rule", "🔑 $\\lambda=3,3,5$")
          + st.card("a-3", "plain", "$3+3+5=11=\\mathrm{Tr}A$")
@@ -129,7 +128,7 @@ exam = Scene("exam", "שאלה ממבחן", [
     P("באותה דרך, לארבע יוצא אפס, אחת, אפס, ולשש יוצא שתיים, אחת, אפס.", do=show("x-3")),
     P("והמלכודת: לשכוח שהגורם $\\lambda$ פחות שלוש הגיע מהשורה השלישית, ולאבד ערך עצמי.",
       say="והמלכודת: לשכוח שהגורם למדא פחות שלוש הגיע מהשורה השלישית, ולאבד ערך עצמי.", hold=0.5),
-], stage=f'<div class="dg-col">{XB}{XB1}{XB3}</div>',
+], stage=w.col(w.stack("xst", [w.col(XB, XB1), XB3])),
    panel=STEM
          + st.card("x-1", "ex", "$p(\\lambda)=(\\lambda-3)(\\lambda-4)(\\lambda-6)$")
          + st.card("x-2", "rule", "🔑 $\\lambda=3$: $\\ (-2,2,3)^T$")

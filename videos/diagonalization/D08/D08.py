@@ -70,7 +70,7 @@ XB = w.mat("xb", MB, size=36, kind="d", gap=24)
 XBP = ('<div id="xbp" class="dg-big h" style="font-size:36px">$(\\lambda-6)\\left[(\\lambda-7)^2-1\\right]'
        '=(\\lambda-6)^2(\\lambda-8)$</div>')
 XB6 = w.mat("xb6", M6, size=38, hidden=True)
-XBR = w.row(w.mat("xbp", PB, size=36), w.mat("xbd", DB, size=36), size=36, pfx="xbpw", hidden=True)
+XBR = w.row(w.mat("xbpm", PB, size=36), w.mat("xbd", DB, size=36), size=36, pfx="xbpw", hidden=True)
 XBC = w.row("PD=BP=", w.mat("xbc", B * PB, size=36), size=36, pfx="xbcw", hidden=True)
 
 STEM1 = ('<div class="qstem"><span class="qid">20A-A-Q3c · 20A-A-Q3d</span>נתונה $A=\\begin{pmatrix}1&1&-1\\\\1&1&1\\\\1&1&1\\end{pmatrix}$. '
@@ -124,12 +124,12 @@ q1 = Scene("q1", "שאלה ראשונה", [
       do=hide("xq-col-0", "xq-col-1", "xq-col-2") + show("xqcw")),
     P("ומי שכותב את הוקטורים כשורות של $P$ מקבל מטריצה שלא מקיימת את השוויון.",
       say="ומי שכותב את הוקטורים כשורות של פִּי מקבל מטריצה שלא מקיימת את השוויון.", do=show("a-t2"), hold=0.5),
-], stage=f'<div class="dg-col">{XA}{XAP}{XQ}{XQC}</div>',
+], stage=w.col(w.stack("xst", [w.col(XA, XAP), w.col(XQ, XQC)])),
    panel=STEM1
-         + st.card("a-1", "ex", "$\\lambda=0,\\ 1,\\ 2$")
+         + st.card("a-1", "plain", "$\\lambda=0,\\ 1,\\ 2$")
          + st.card("a-t", "trap", "⚠️ לא לאבד את הגורם $\\lambda$")
-         + st.card("a-2", "plain", "$(-1,1,0)^T,\\ (-1,1,1)^T,\\ (0,1,1)^T$")
-         + st.card("a-3", "rule", "🔑 $D=\\mathrm{diag}(0,1,2)$")
+         + st.card("a-2", "plain", "$(-1,1,0)^T$ , $(-1,1,1)^T$ , $(0,1,1)^T$")
+         + st.card("a-3", "plain", "🔑 $D=\\mathrm{diag}(0,1,2)$")
          + st.card("a-t2", "trap", "⚠️ וקטורים כעמודות, לא כשורות"))
 
 q3 = Scene("q3", "שאלה שנייה", [
@@ -155,13 +155,13 @@ q3 = Scene("q3", "שאלה שנייה", [
       do=show("xbcw", "b-4")),
     P("העמודה האחרונה, שמונה, אפס, שמונה, היא שמונה פעמים הוקטור של שמונה. בדיוק כמו שצריך.",
       do=show("xbc-col-2"), hold=0.5),
-], stage=f'<div class="dg-col">{XB}{XBP}{XB6}{XBR}{XBC}</div>',
+], stage=w.col(w.stack("xst3", [w.col(XB, XBP), XB6, w.col(XBR, XBC)])),
    panel=STEM3
-         + st.card("b-1", "ex", "$\\lambda=6,\\ 6,\\ 8$")
+         + st.card("b-1", "plain", "$\\lambda=6,\\ 6,\\ 8$")
          + st.card("b-t", "trap", "⚠️ ערך כפול לא אומר שאי אפשר ללכסן")
-         + st.card("b-2", "rule", "🔑 $\\mathrm{rank}(6I-B)=1$: גיאומטרי $2$")
-         + st.card("b-3", "plain", "$P=\\begin{pmatrix}-1&0&1\\\\0&1&0\\\\1&0&1\\end{pmatrix},\\ D=\\mathrm{diag}(6,6,8)$")
-         + st.card("b-4", "rule", "🔑 $PD=BP$ ✓"))
+         + st.card("b-2", "plain", "🔑 $\\mathrm{rank}(6I-B)=1$: גיאומטרי $2$")
+         + st.card("b-3", "plain", "$D=\\mathrm{diag}(6,6,8)$, עמודות $P$ באותו סדר")
+         + st.card("b-4", "plain", "🔑 $PD=BP$ ✓"))
 
 recap = Scene("recap", "סיכום", [
     P("לסיכום השלב: כשאין אפסים, פעולת שורה על הדטרמיננטה יכולה ליצור אותם. רק לא לאבד גורם.", do=show("r-1")),
