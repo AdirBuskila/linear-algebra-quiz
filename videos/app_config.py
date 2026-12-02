@@ -4,7 +4,7 @@ import pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
-APP_NAME = "אלגברה ליניארית"          # course.config.json titleHe (used in YouTube titles/descriptions)
+APP_NAME = "אלגברה לינארית וייצוג נתונים"          # course.config.json titleHe (used in YouTube titles/descriptions)
 COURSE_CODE = ""
 SITE = "https://adirbuskila.github.io/linear-algebra-quiz/"
 BANK = "questions.json"
