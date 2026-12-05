@@ -74,49 +74,57 @@ window.VIDEO_COURSE = {
      "id": "P01",
      "level": "C01",
      "title": "מטריצה מורחבת ופעולות שורה",
-     "minutes": 6
+     "minutes": 6,
+     "youtube": "o8oahRxuRec"
     },
     {
      "id": "P02",
      "level": "C02",
      "title": "דרגה ומשפט הפתרונות",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "xSRbjGd2PeQ"
     },
     {
      "id": "P03",
      "level": "C03",
      "title": "פתרון כללי: פרמטר חופשי",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "ovwIr3RYRhM"
     },
     {
      "id": "P04",
      "level": "C04",
      "title": "פרמטר ראשון: השורה האחרונה",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "en10AUgqmyg"
     },
     {
      "id": "P05",
      "level": "C05",
      "title": "המלכודת: לא מחלקים בפרמטר",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "fbtyzLzmpSg"
     },
     {
      "id": "P06",
      "level": "C06",
      "title": "שני פרמטרים: כל המקרים",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "4LqwnalWnD4"
     },
     {
      "id": "P07",
      "level": "C07",
      "title": "מערכת הומוגנית עם פרמטר",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "u-qo6jW3uJs"
     },
     {
      "id": "P08",
      "level": "C08",
      "title": "בוס: שאלות מבחן אמיתיות",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "jGrxFB18i9U"
     }
    ]
   },
@@ -255,55 +263,64 @@ window.VIDEO_COURSE = {
      "id": "B01",
      "level": "C01",
      "title": "מהו תת-מרחב",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "4iIAabN7zvo"
     },
     {
      "id": "B02",
      "level": "C02",
      "title": "פרישה ואי-תלות לינארית",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "5mMNr7tsMeM"
     },
     {
      "id": "B03",
      "level": "C03",
      "title": "בסיס ומימד",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "3XgWrNvOKFo"
     },
     {
      "id": "B04",
      "level": "C04",
      "title": "בסיס לתת-מרחב שמוגדר בתנאים",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "TPtV0t14y9A"
     },
     {
      "id": "B05",
      "level": "C05",
      "title": "בסיס מקבוצה פורשת",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "Xi3QizBistc"
     },
     {
      "id": "B06",
      "level": "C06",
      "title": "סכום תתי-מרחבים",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "Fv1leuea1DE"
     },
     {
      "id": "B07",
      "level": "C07",
      "title": "חיתוך ומשפט המימדים",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "BqrzHAPRcYg"
     },
     {
      "id": "B08",
      "level": "C08",
      "title": "קואורדינטות ומטריצת מעבר",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "FPYMgYnUBIs"
     },
     {
      "id": "B09",
      "level": "C09",
      "title": "מבחן גמר: תת-מרחבים, בסיס ומימד",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "P8LY5CNs7Vo"
     }
    ]
   },
@@ -316,49 +333,57 @@ window.VIDEO_COURSE = {
      "id": "K01",
      "level": "C01",
      "title": "מהי העתקה לינארית",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "el3KOfPQWZ8"
     },
     {
      "id": "K02",
      "level": "C02",
      "title": "קואורדינטות ומטריצה סטנדרטית",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "5Bq5S_-wsKQ"
     },
     {
      "id": "K03",
      "level": "C03",
      "title": "הגרעין",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "-JH743MSOW8"
     },
     {
      "id": "K04",
      "level": "C04",
      "title": "התמונה",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "LOjruEzyLGY"
     },
     {
      "id": "K05",
      "level": "C05",
      "title": "משפט המימדים, חח״ע ועל",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "QBZFUWwaClE"
     },
     {
      "id": "K06",
      "level": "C06",
      "title": "פרמטר: שייכות לתמונה ולגרעין",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "BRo3wEoJFV4"
     },
     {
      "id": "K07",
      "level": "C07",
      "title": "מטריצה מייצגת בבסיסים אחרים",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "wKDqL1EmEwQ"
     },
     {
      "id": "K08",
      "level": "C08",
      "title": "בוס: שאלה 5 מהמבחן",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "bQYMP2Nh-Bc"
     }
    ]
   },
